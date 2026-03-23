@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Exercice de Sid KHALIFA - Fractions sur une ligne graduée (CM2)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+    body {
+        margin: 0;
+        font-family: "Trebuchet MS", Arial, sans-serif;
+        background-color: #4b0015; /* bordeaux */
+        color: #fdf5ff;
+    }
+    header {
+        text-align: center;
+        padding: 20px 10px;
+        background: linear-gradient(135deg, #6b001f, #b0003a);
+        color: #ffe6ff;
+        box-shadow: 0 3px 10px rgba(0,0,0,0.5);
+    }
+    header h1 {
+        margin: 5px 0;
+        font-size: 26px;
+        letter-spacing: 1px;
+    }
+    header h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: normal;
+    }
+    .container {
+        max-width: 1100px;
+        margin: 20px auto 40px auto;
+        background: rgba(255,255,255,0.06);
+        border-radius: 14px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.6);
+        padding: 20px;
+        border: 1px solid rgba(255,255,255,0.18);
+    }
+    .intro {
+        background: rgba(0,0,0,0.25);
+        border-radius: 10px;
+        padding: 12px 15px;
+        margin-bottom: 18px;
+        font-size: 15px;
+        line-height: 1.4;
+    }
+    .intro span {
+        color: #ffd166;
+        font-weight: bold;
+    }
+    .question {
+        margin: 18px 0 24px 0;
+        padding: 14px 16px 16px 16px;
+        border-radius: 12px;
+        background: radial-gradient(circle at top left, #ff758f22, #3b0010);
+        border: 1px solid rgba(255,255,255,0.15);
+        position: relative;
+    }
+    .question h3 {
+        margin: 0 0 10px 0;
+        font-size: 16px;
+        color: #ffe6fa;
+    }
+    .ligne-graduée {
+        margin: 10px 0;
+        padding: 10px 10px 18px 10px;
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        position: relative;
+    }
+    .axe {
+        position: relative;
+        height: 40px;
+        margin: 10px 20px;
+    }
+    .segment {
+        position: absolute;
+        top: 18px;
+        left: 0;
+        right: 0;
+        height: 4px;
+        background: linear-gradient(90deg, #ffe6ff, #ff9ecb);
+        border-radius: 4px;
+    }
+    .graduation {
+        position: absolute;
+        top: 10px;
+        width: 2px;
+        height: 14px;
+        background: #ffffff;
+    }
+    .graduation-label {
+        position: absolute;
+        top: 26px;
+        transform: translateX(-50%);
+        font-size: 11px;
+        color: #ffe6ff;
+    }
+    .point-fraction {
+        position: absolute;
+        top: 6px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: #ffd166;
+        border: 2px solid #ff6f61;
+        transform: translateX(-50%);
+        box-shadow: 0 0 5px rgba(0,0,0,0.7);
+    }
+    .question p.consigne {
+        margin: 4px 0 8px 0;
+        font-size: 14px;
+    }
+    .options {
+        margin-top: 8px;
+    }
+    .options label {
+        display: inline-block;
+        margin: 4px 8px 4px 0;
+        padding: 4px 8px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border: 1px solid transparent;
+        background: rgba(255,255,255,0.05);
+    }
+    .options input[type="radio"] {
+        margin-right: 4px;
+    }
+    .options label:hover {
+        background: rgba(255,255,255,0.12);
+    }
+    .correct {
+        background-color: #1e7e34 !important;
+        color: #eaffea !important;
+        border-color: #5eff7e !important;
+    }
+    .incorrect {
+        background-color: #b71c1c !important;
+        color: #ffdde0 !important;
+        border-color: #ff8a80 !important;
+    }
+    .boutons {
+        text-align: center;
+        margin-top: 15px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+    button {
+        padding: 10px 18px;
+        margin: 4px;
+        border-radius: 25px;
+        border: none;
+        cursor: pointer;
+        font-size: 15px;
+        font-weight: bold;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.5);
+        transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease;
+    }
+    #btnScore {
+        background: linear-gradient(135deg, #00c853, #64dd17);
+        color: #042108;
+    }
+    #btnCorrige {
+        background: linear-gradient(135deg, #ff9100, #ffab40);
+        color: #2b1500;
+    }
+    #btnReinit {
+        background: linear-gradient(135deg, #00b0ff, #40c4ff);
+        color: #001428;
+    }
+    button:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 5px 12px rgba(0,0,0,0.7);
+    }
+    button:active {
+        transform: translateY(1px);
+        box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+    #score {
+        margin-top: 8px;
+        text-align: center;
+        font-size: 18px;
+        font-weight: bold;
+        color: #ffeb3b;
+    }
+    .badge-num {
+        position: absolute;
+        right: 10px;
+        top: 6px;
+        background: rgba(0,0,0,0.55);
+        color: #ffeb3b;
+        border-radius: 50%;
+        width: 26px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 13px;
+        border: 1px solid rgba(255,255,255,0.4);
+    }
+    @media (max-width: 700px) {
+        .axe {
+            margin: 10px 8px;
+        }
+        .container {
+            margin: 12px;
+            padding: 14px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<header>
+    <h1>Exercice de Sid KHALIFA</h1>
+    <h2>Placer des fractions sur une ligne graduée - Niveau CM2</h2>
+</header>
+
+<div class="container">
+    <div class="intro">
+        Cet exercice de <span>Sid KHALIFA</span> te propose 25 questions sur les fractions à placer sur une ligne graduée de 0 à 1 ou au-delà. 
+        Choisis, pour chaque flèche, la fraction qui correspond à la position du point.
+    </div>
+
+    <div id="questions"></div>
+
+    <div class="boutons">
+        <button id="btnScore" onclick="calculerScore()">Score</button>
+        <button id="btnCorrige" onclick="corriger()">Corrigé</button>
+        <button id="btnReinit" onclick="reinitialiser()">Réinitialiser</button>
+    </div>
+    <div id="score"></div>
+</div>
+
+<script>
+const questionsData = [
+    // fraction, dénominateur max pour graduations, borne max de la droite
+    { fraction: "1/2", denom: 4, max: 1 },
+    { fraction: "1/3", denom: 6, max: 1 },
+    { fraction: "2/3", denom: 6, max: 1 },
+    { fraction: "1/4", denom: 4, max: 1 },
+    { fraction: "3/4", denom: 4, max: 1 },
+    { fraction: "2/5", denom: 5, max: 1 },
+    { fraction: "3/5", denom: 5, max: 1 },
+    { fraction: "4/5", denom: 5, max: 1 },
+    { fraction: "1/6", denom: 6, max: 1 },
+    { fraction: "5/6", denom: 6, max: 1 },
+    { fraction: "1/8", denom: 8, max: 1 },
+    { fraction: "3/8", denom: 8, max: 1 },
+    { fraction: "5/8", denom: 8, max: 1 },
+    { fraction: "7/8", denom: 8, max: 1 },
+    { fraction: "1/10", denom: 10, max: 1 },
+    { fraction: "3/10", denom: 10, max: 1 },
+    { fraction: "7/10", denom: 10, max: 1 },
+    { fraction: "9/10", denom: 10, max: 1 },
+    { fraction: "5/4", denom: 4, max: 2 },
+    { fraction: "3/2", denom: 4, max: 2 },
+    { fraction: "7/4", denom: 4, max: 2 },
+    { fraction: "4/3", denom: 6, max: 2 },
+    { fraction: "5/3", denom: 6, max: 2 },
+    { fraction: "11/6", denom: 6, max: 2 },
+    { fraction: "9/5", denom: 5, max: 2 }
+];
+
+function fractionToValue(frac) {
+    const parts = frac.split("/");
+    return parseInt(parts[0],10) / parseInt(parts[1],10);
+}
+
+function genererOptions(correctFrac) {
+    const val = fractionToValue(correctFrac);
+    const [num, den] = correctFrac.split("/").map(Number);
+    const options = new Set();
+    options.add(correctFrac);
+
+    const candidates = [];
+
+    if (num > 1) candidates.push((num - 1) + "/" + den);
+    candidates.push((num + 1) + "/" + den);
+    if (den > 2) candidates.push(num + "/" + (den - 1));
+    candidates.push(num + "/" + (den + 1));
+
+    candidates.forEach(f => {
+        if (options.size < 4) options.add(f);
+    });
+
+    const extra = ["1/2","1/3","2/3","3/4","1/4","4/5","5/4","3/2","7/4","4/3","5/3","9/5","7/10","9/10","5/6"];
+    let i = 0;
+    while (options.size < 4 && i < extra.length) {
+        if (extra[i] !== correctFrac) options.add(extra[i]);
+        i++;
+    }
+
+    return shuffleArray(Array.from(options));
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+}
+
+function construireLigne(elem, qIndex, frac, denomGrad, maxVal) {
+    const axe = document.createElement("div");
+    axe.className = "axe";
+
+    const segment = document.createElement("div");
+    segment.className = "segment";
+    axe.appendChild(segment);
+
+    const graduations = denomGrad * maxVal;
+    for (let i = 0; i <= graduations; i++) {
+        const grad = document.createElement("div");
+        grad.className = "graduation";
+        const leftPercent = (i / graduations) * 100;
+        grad.style.left = leftPercent + "%";
+        axe.appendChild(grad);
+
+        if (i % denomGrad === 0) {
+            const lab = document.createElement("div");
+            lab.className = "graduation-label";
+            lab.style.left = leftPercent + "%";
+            lab.textContent = (i / denomGrad).toString();
+            axe.appendChild(lab);
+        }
+    }
+
+    const point = document.createElement("div");
+    point.className = "point-fraction";
+    const value = fractionToValue(frac); // peut être impropre
+    const posPercent = (value / maxVal) * 100;
+    point.style.left = posPercent + "%";
+    axe.appendChild(point);
+
+    elem.appendChild(axe);
+}
+
+function genererQuestions() {
+    const container = document.getElementById("questions");
+    container.innerHTML = "";
+
+    questionsData.forEach((q, index) => {
+        const questionDiv = document.createElement("div");
+        questionDiv.className = "question";
+
+        const badge = document.createElement("div");
+        badge.className = "badge-num";
+        badge.textContent = index + 1;
+        questionDiv.appendChild(badge);
+
+        const titre = document.createElement("h3");
+        titre.textContent = "Question " + (index + 1);
+        questionDiv.appendChild(titre);
+
+        const consigne = document.createElement("p");
+        consigne.className = "consigne";
+        consigne.textContent = "Sur la ligne graduée ci-dessous, choisis la fraction qui correspond à la position du point jaune.";
+        questionDiv.appendChild(consigne);
+
+        const ligne = document.createElement("div");
+        ligne.className = "ligne-graduée";
+        construireLigne(ligne, index, q.fraction, q.denom, q.max);
+        questionDiv.appendChild(ligne);
+
+        const optsDiv = document.createElement("div");
+        optsDiv.className = "options";
+
+        const options = genererOptions(q.fraction);
+        shuffleArray(options);
+
+        options.forEach(opt => {
+            const idRadio = "q" + index + "_" + opt.replace("/","_");
+            const label = document.createElement("label");
+            const input = document.createElement("input");
+            input.type = "radio";
+            input.name = "q" + index;
+            input.value = opt;
+            input.id = idRadio;
+            if (opt === q.fraction) {
+                input.dataset.correct = "true";
+            }
+            label.htmlFor = idRadio;
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(opt));
+            optsDiv.appendChild(label);
+        });
+
+        questionDiv.appendChild(optsDiv);
+        container.appendChild(questionDiv);
+    });
+}
+
+function calculerScore() {
+    let score = 0;
+    questionsData.forEach((q, index) => {
+        const radios = document.querySelectorAll("input[name='q" + index + "']");
+        radios.forEach(r => {
+            const label = r.parentElement;
+            label.classList.remove("correct", "incorrect");
+        });
+        let trouve = false;
+        radios.forEach(r => {
+            if (r.checked) {
+                trouve = true;
+                const label = r.parentElement;
+                if (r.dataset.correct === "true") {
+                    score++;
+                    label.classList.add("correct");
+                } else {
+                    label.classList.add("incorrect");
+                }
+            }
+        });
+    });
+    document.getElementById("score").textContent =
+        "Score : " + score + " / " + questionsData.length;
+}
+
+function corriger() {
+    questionsData.forEach((q, index) => {
+        const radios = document.querySelectorAll("input[name='q" + index + "']");
+        radios.forEach(r => {
+            const label = r.parentElement;
+            label.classList.remove("correct", "incorrect");
+            if (r.dataset.correct === "true") {
+                label.classList.add("correct");
+            } else if (r.checked) {
+                label.classList.add("incorrect");
+            }
+        });
+    });
+}
+
+function reinitialiser() {
+    genererQuestions();
+    document.getElementById("score").textContent = "";
+}
+
+window.onload = genererQuestions;
+</script>
+
+</body>
+</html>
